@@ -51,6 +51,8 @@ The other checks are those of FablesCore's `choiceChecks`:
 
 Each puzzle records its level, features and distractor types (`meta`). The bank stores answers hidden under a salt.
 
+`tools/build-bank.js` writes a year of daily puzzles, from launch day, Saturday 2026-11-28. The publish workflow puts only puzzles through today on the site. Unlimited puzzles are made in the browser by the same generator.
+
 ## Working on it
 
 | Command | Does |
