@@ -4,7 +4,7 @@ Hear the rhythm, find the score. A daily puzzle about reading rhythm: a two-bar 
 
 Play it at **https://collegeville.github.io/ClapFables/**.
 
-> **Spoiler warning:** this repo holds the answers to every puzzle, including ones that haven't been published yet. If you'd like to play fair, [play ClapFables](https://collegeville.github.io/ClapFables/) and leave the puzzle files alone until you've played.
+> **Spoiler notice:** the puzzles and their answers are open content, and you're welcome to browse them. Reading ahead will spoil your own fun, so play first: [play ClapFables](https://collegeville.github.io/ClapFables/).
 
 ## How to play
 
