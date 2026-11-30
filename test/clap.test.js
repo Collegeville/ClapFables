@@ -127,3 +127,14 @@ test('at least twenty morals, all different', () => {
   assert.ok(all.length >= 20, `${all.length} morals`);
   assert.equal(new Set(all).size, all.length);
 });
+
+test('every puzzle has a kind for Skills, with a label', () => {
+  const bank = (() => { const s = {}; new Function('window', readFileSync(join(__dirname, '..', 'puzzles', 'bank.js'), 'utf8'))(s); return Object.values(s)[0]; })();
+  const kinds = new Set();
+  for (const p of [...bank.daily, ...Array.from({ length: 40 }, (_, i) => G.unlimited(i + 1))]) {
+    const kind = G.conceptOf(p);
+    assert.ok(G.CONCEPT_LABELS[kind], `${p.id}: ${kind}`);
+    kinds.add(kind);
+  }
+  assert.ok(kinds.size >= 5, [...kinds].join());
+});
