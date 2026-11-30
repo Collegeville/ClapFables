@@ -26,6 +26,7 @@
       year: 2026,
       maxAttempts: 4,
       url: 'https://collegeville.github.io/ClapFables/',
+      feedbackUrl: 'https://github.com/Collegeville/ClapFables/issues/new?title=Puzzle%20{id}%20({serial})', // problem reports, from every puzzle
       version: window.CLAPFABLES_BANK.version, // stamped by the publish; none when opened from disk
       levelLabels: G.LEVEL_NAMES,
       // Skills in Stats, and Unlimited's heading (every Unlimited puzzle's concept is 'rhythm').
