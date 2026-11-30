@@ -354,5 +354,20 @@
     return { id, serial: n, concept: 'rhythm', level, difficulty: level, puzzleVersion: GEN_VERSION, ...stored(puzzle(`${UNLIMITED_SEED}:${n}`, level), id) };
   }
 
-  return { GEN_VERSION, LEVELS, LEVEL_NAMES, MORALS, CELLS, CELLS68, rhythm, puzzle, stored, load, answerOf, rhythmProblems, unlimited, levelOf, idOf, serialOf };
+  // Skills (FablesCore's Stats) group puzzles by the most distinctive thing in them to hear and
+  // read, taken from each puzzle's features: the rarer, more telling ones first.
+  const CONCEPTS = [
+    ['compound', '6/8 time', (f) => f.includes('6/8')],
+    ['sixteenths', 'Sixteenths', (f) => f.includes('sixteenths')],
+    ['ties', 'Ties', (f) => f.includes('tie')],
+    ['dots', 'Dotted rhythms', (f) => f.includes('dots')],
+    ['rests', 'Rests', (f) => f.includes('rests')],
+    ['offbeats', 'Off-beats', (f) => f.includes('offbeats')],
+    ['eighths', 'Eighth notes', (f) => f.includes('eighths')],
+    ['basics', 'Quarters and halves', () => true],
+  ];
+  const CONCEPT_LABELS = Object.fromEntries(CONCEPTS.map(([id, label]) => [id, label]));
+  const conceptOf = (p) => (p?.meta?.features ? CONCEPTS.find(([, , has]) => has(p.meta.features))[0] : null);
+
+  return { GEN_VERSION, LEVELS, LEVEL_NAMES, MORALS, CONCEPT_LABELS, conceptOf, CELLS, CELLS68, rhythm, puzzle, stored, load, answerOf, rhythmProblems, unlimited, levelOf, idOf, serialOf };
 });

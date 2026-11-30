@@ -28,6 +28,7 @@
       url: 'https://collegeville.github.io/ClapFables/',
       version: window.CLAPFABLES_BANK.version, // stamped by the publish; none when opened from disk
       levelLabels: G.LEVEL_NAMES,
+      conceptLabels: G.CONCEPT_LABELS, // Skills in Stats
       help: `
         <h2>How to play</h2>
         <p>Press <strong>Play</strong> to hear a two-bar rhythm, clapped on a woodblock after a one-bar count-in. Below it are a few rhythms written on a one-line staff. One is what you heard; each of the others changes one thing. Choose the matching rhythm and press <strong>Check</strong>.</p>
@@ -59,6 +60,9 @@
     },
 
     bank: window.CLAPFABLES_BANK,
+
+    // Skills in Stats: each puzzle's most distinctive feature (gen).
+    conceptOf: G.conceptOf,
 
     unlimitedGenerator: {
       levels: [1, 2, 3, 4, 5, 6, 7],
